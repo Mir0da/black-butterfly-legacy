@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c0tu2ab26neo"]
+
+[ext_resource type="PackedScene" uid="uid://cshfsp43eu466" path="res://models/Theater/Theater.glb" id="1_jnvct"]
+[ext_resource type="PackedScene" uid="uid://c1yweyg8fnrri" path="res://Scenes/player_szene.tscn" id="2_n6fcg"]
+[ext_resource type="PackedScene" uid="uid://c0irk0s1qryvj" path="res://Scenes/Knife.tscn" id="3_wps0u"]
+[ext_resource type="PackedScene" uid="uid://batpylftw3qgt" path="res://Scenes/Telephone.tscn" id="4_wps0u"]
+[ext_resource type="PackedScene" uid="uid://bgsx22o3uif6o" path="res://Scenes/C4_bomb.tscn" id="5_kiupn"]
+
+[sub_resource type="Environment" id="Environment_4k657"]
+background_mode = 2
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 4
+ssao_enabled = true
+glow_enabled = true
+
+[node name="Theater" type="Node3D" unique_id=1134838714]
+
+[node name="TheaterModel" parent="." unique_id=1209588974 instance=ExtResource("1_jnvct")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005293727, 0, 0.0055696964)
+
+[node name="CharacterBody3D" parent="." unique_id=1754825656 instance=ExtResource("2_n6fcg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9623661, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1004901591]
+transform = Transform3D(1, 0, 0, 0, 0.9816939, 0.19046536, 0, -0.19046536, 0.9816939, 0, 0, 0)
+light_color = Color(0.812372, 0.8038626, 0.78979707, 1)
+light_energy = 0.3
+shadow_enabled = true
+directional_shadow_max_distance = 30.3
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2044959832]
+environment = SubResource("Environment_4k657")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=230108779]
+transform = Transform3D(1, 0, 0, 0, 0.87669545, 0.48104584, 0, -0.48104584, 0.87669545, 0, 4.808814, 5.3693953)
+light_color = Color(1, 0.9098039, 0.7529412, 1)
+light_energy = 8.0
+shadow_enabled = true
+spot_range = 16.0
+spot_angle = 28.0
+spot_angle_attenuation = 0.005524268
+
+[node name="Knife" parent="." unique_id=649864863 instance=ExtResource("3_wps0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.057701, 0.8244369, -4.139797)
+
+[node name="Telephone" parent="." unique_id=1848102268 instance=ExtResource("4_wps0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1685967, 0.5663257, -1.1601315)
+
+[node name="C4Bomb" parent="." unique_id=92471194 instance=ExtResource("5_kiupn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24988747, 1.0633144, -6.5664577)

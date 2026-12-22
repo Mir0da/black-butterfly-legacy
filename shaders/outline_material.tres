@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://doxqpmevdua76"]
+
+[ext_resource type="Shader" uid="uid://cwyc74v1pwhem" path="res://shaders/outline_shader.gdshader" id="1_2cd1o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2cd1o")
+shader_parameter/outline_color = Color(0.7013928, 0.596382, 0.26633343, 1)
+shader_parameter/outline_width = 2.0
+shader_parameter/glow_strength = 3.000000095

@@ -14,7 +14,7 @@ tonemap_mode = 4
 ssao_enabled = true
 glow_enabled = true
 
-[node name="Theater" type="Node3D" unique_id=1134838714]
+[node name="Szene3" type="Node3D" unique_id=1134838714]
 
 [node name="TheaterModel" parent="." unique_id=1209588974 instance=ExtResource("1_jnvct")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005293727, 0, 0.0055696964)

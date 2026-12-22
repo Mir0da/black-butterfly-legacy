@@ -4,6 +4,7 @@ extends Node3D
 @export var hold_speed :=15.0 #Schneel Hand folgen
 @export var throw_speed := 4.0 #Starker Wurf?
 @export var prompt_label: Label 
+@export var highlight_material: Material
 
 #Kind-Nodes und Spieler, beim Start holen
 @onready var ray: RayCast3D = $InteractRay #Augen: was schaue ich an
@@ -11,6 +12,7 @@ extends Node3D
 @onready var player := owner as CollisionObject3D #Root
 
 var heldItem: Item = null
+var _highlighted: Node = null #Das was gerade nen Umriss bekommt
 
 func _ready() -> void:
 	ray.add_exception(player)
@@ -41,6 +43,7 @@ func _physics_process(delta: float) -> void:
 		heldItem.global_transform = heldItem.global_transform.interpolate_with(hold_point.global_transform, weight)
 	if prompt_label:
 		prompt_label.text = _get_prompt()
+	_update_highlight()
 		
 func try_pick_up() -> void:
 	#Wenn Strahl (dieser Raycast) nichts trifft dann abbrechen
@@ -83,3 +86,19 @@ func _get_prompt() -> String: #Text zu dem was ich gerade anschaue
 	if target is Item and heldItem == null:
 		return "E - Pick up item"
 	return ""
+	
+func _update_highlight() -> void:
+	var target: Node = null
+	if _get_prompt() != "": #Nur wenn man etwas machen kann
+		target = ray.get_collider()
+	if target == _highlighted:
+		return
+	if is_instance_valid(_highlighted):
+		_set_outline(_highlighted, null) #Altes Objekt umriss aus
+	if target:
+		_set_outline(target, highlight_material) # Neues Objekt umriss an
+	_highlighted = target
+
+func _set_outline(node: Node, mat: Material) -> void: # Macht den Umriss aus oder an
+	for mesh in node.find_children("*", "MeshInstance3D", true, false):
+		mesh.material_overlay = mat

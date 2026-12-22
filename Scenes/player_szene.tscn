@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxts4jrc7eyu6" path="res://Assets/Scripts/player_szene.gd" id="1_mvvf1"]
 [ext_resource type="Script" uid="uid://cxw7jvp4ueq62" path="res://Assets/Scripts/grabber.gd" id="2_7ehtg"]
+[ext_resource type="Material" uid="uid://doxqpmevdua76" path="res://shaders/outline_material.tres" id="3_6w6th"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4v6rg"]
 radius = 0.3
@@ -18,12 +19,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 [node name="Grabber" type="Node3D" parent="Camera3D" unique_id=1825044516 node_paths=PackedStringArray("prompt_label")]
 script = ExtResource("2_7ehtg")
 prompt_label = NodePath("../../CanvasLayer/PromptLabel")
+highlight_material = ExtResource("3_6w6th")
 
 [node name="InteractRay" type="RayCast3D" parent="Camera3D/Grabber" unique_id=1640563021]
-target_position = Vector3(0, 0, -2.5)
+target_position = Vector3(0, 0, -2)
 
 [node name="HoldPoint" type="Marker3D" parent="Camera3D/Grabber" unique_id=1007560000]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2, -0.45)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1150282839]
 

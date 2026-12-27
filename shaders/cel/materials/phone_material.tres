@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://shaders/cel/cel-shader-textured.gdshader" id="1_shader"]
+[ext_resource type="Material" path="res://shaders/cel/materials/outline_material.tres" id="2_outline"]
+[ext_resource type="Texture2D" path="res://models/Telephone/TelephoneModel_Phone_Dif_Burgundy_Hell.png" id="3_dif"]
+[ext_resource type="Texture2D" path="res://models/Telephone/TelephoneModel_Phone_Norm.png" id="4_norm"]
+[ext_resource type="Texture2D" path="res://models/Telephone/TelephoneModel_Phone_Rough.png" id="5_rough"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("2_outline")
+shader = ExtResource("1_shader")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("3_dif")
+shader_parameter/specular = Color(0, 0, 0, 0)
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/normal_scale = 1.0
+shader_parameter/normal_map = ExtResource("4_norm")
+shader_parameter/metallic = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_surface = ExtResource("5_rough")

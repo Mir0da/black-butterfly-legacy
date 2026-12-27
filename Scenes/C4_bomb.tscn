@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bgsx22o3uif6o"]
+
+[ext_resource type="Script" uid="uid://ci223l76tvpyl" path="res://Assets/Scripts/item.gd" id="1_rt01m"]
+[ext_resource type="PackedScene" uid="uid://ndvan3kbqgk8" path="res://models/C4/C4.glb" id="2_s86fx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uts8j"]
+size = Vector3(0.14122742, 0.046791993, 0.14608398)
+
+[node name="C4Bomb" type="RigidBody3D" unique_id=92471194]
+script = ExtResource("1_rt01m")
+item_id = "c4"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=895361954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0025222749, 0.00089599565, 0.0012646541)
+shape = SubResource("BoxShape3D_uts8j")
+
+[node name="C4" parent="." unique_id=1300714156 instance=ExtResource("2_s86fx")]

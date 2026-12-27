@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://l4jp1l82gqmb"]
+
+[ext_resource type="Script" uid="uid://bgbj8ijtr2t8j" path="res://Scenes/story_card.gd" id="1_2kffw"]
+[ext_resource type="StyleBox" uid="uid://cv7e4c8mq233" path="res://Assets/designs/NewCard.tres" id="1_bfsd4"]
+[ext_resource type="Texture2D" uid="uid://cycsvc0c5swrf" path="res://Assets/373253106_11473295.png" id="3_xnygv"]
+[ext_resource type="Shader" uid="uid://chl2caiq0orml" path="res://Scenes/StoryCard.gdshader" id="4_xnygv"]
+
+[sub_resource type="SystemFont" id="SystemFont_xnygv"]
+
+[sub_resource type="FontVariation" id="FontVariation_2kffw"]
+base_font = SubResource("SystemFont_xnygv")
+
+[sub_resource type="FontVariation" id="FontVariation_xnygv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l6hpf"]
+shader = ExtResource("4_xnygv")
+shader_parameter/rotation_x = 15.000003562499998
+shader_parameter/rotation_y = 35.0000045125
+shader_parameter/perspective = 2.5
+shader_parameter/aspect_ratio = 0.705882
+
+[node name="StoryCard" type="Control" unique_id=1230517958]
+custom_minimum_size = Vector2(240, 340)
+custom_maximum_size = Vector2(240, 340)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2kffw")
+max_rotation_x = 25.0
+max_rotation_y = 25.0
+
+[node name="CardViewport" type="SubViewport" parent="." unique_id=306585581]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(480, 680)
+render_target_update_mode = 4
+
+[node name="CardContet" type="PanelContainer" parent="CardViewport" unique_id=1148557316]
+custom_minimum_size = Vector2(480, 680)
+custom_maximum_size = Vector2(480, 680)
+offset_right = 480.0
+offset_bottom = 746.0
+theme_override_styles/panel = ExtResource("1_bfsd4")
+
+[node name="MarginContainer" type="MarginContainer" parent="CardViewport/CardContet" unique_id=1178666361]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CardViewport/CardContet/MarginContainer" unique_id=136105671]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EventNumber" type="Label" parent="CardViewport/CardContet/MarginContainer/VBoxContainer" unique_id=68164659]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Ereignis 03"
+horizontal_alignment = 1
+
+[node name="EventImage" type="TextureRect" parent="CardViewport/CardContet/MarginContainer/VBoxContainer" unique_id=851105397]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_xnygv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EventTitle" type="Label" parent="CardViewport/CardContet/MarginContainer/VBoxContainer" unique_id=1820407907]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_2kffw")
+theme_override_font_sizes/font_size = 46
+text = "Unbekannt
+"
+horizontal_alignment = 1
+
+[node name="EventDescription" type="Label" parent="CardViewport/CardContet/MarginContainer/VBoxContainer" unique_id=708297135]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_xnygv")
+theme_override_font_sizes/font_size = 28
+text = "Rekonstruktion offen"
+horizontal_alignment = 1
+
+[node name="CardDisplay" type="TextureRect" parent="." unique_id=1515719981]
+material = SubResource("ShaderMaterial_l6hpf")
+custom_minimum_size = Vector2(240, 340)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1

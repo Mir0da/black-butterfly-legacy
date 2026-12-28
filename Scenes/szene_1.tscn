@@ -32,7 +32,7 @@ required_item_id = "knife"
 velocity_threshold = 0.3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ItemTargetZone" unique_id=83834590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3398662, 0.8029889, -3.7595472)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3398662, 0.82744217, -3.7595472)
 shape = SubResource("BoxShape3D_dfipr")
 
 [node name="ReconstructionManager" type="Node" parent="." unique_id=790434476 node_paths=PackedStringArray("conditions")]

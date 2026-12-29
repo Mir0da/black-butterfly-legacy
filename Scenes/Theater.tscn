@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c82hkw3qqxt3t"]
 
 [ext_resource type="PackedScene" uid="uid://cshfsp43eu466" path="res://models/Theater/Theater.glb" id="1_nqds0"]
-[ext_resource type="PackedScene" uid="uid://c1yweyg8fnrri" path="res://Scenes/player_szene.tscn" id="2_adv05"]
 [ext_resource type="PackedScene" uid="uid://c0irk0s1qryvj" path="res://Scenes/Knife.tscn" id="3_adv05"]
 
 [sub_resource type="Environment" id="Environment_4k657"]
@@ -15,9 +14,6 @@ ssao_enabled = true
 
 [node name="TheaterModel" parent="." unique_id=1209588974 instance=ExtResource("1_nqds0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005293727, 0, 0.0055696964)
-
-[node name="CharacterBody3D" parent="." unique_id=1754825656 instance=ExtResource("2_adv05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9623661, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1004901591]
 transform = Transform3D(1, 0, 0, 0, 0.9816939, 0.19046536, 0, -0.19046536, 0.9816939, 0, 0, 0)

@@ -2,10 +2,10 @@
 
 [resource]
 bg_color = Color(0.25600323, 0.26510727, 0.4200504, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 border_color = Color(0.10968786, 0.08933548, 0.2255468, 1)
 corner_radius_top_left = 30
 corner_radius_top_right = 30

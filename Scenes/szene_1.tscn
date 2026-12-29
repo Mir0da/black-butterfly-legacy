@@ -12,14 +12,14 @@ size = Vector3(1, 0.2, 1)
 
 [node name="Szene1" type="Node3D" unique_id=171616519]
 
+[node name="CharacterBody3D" parent="." unique_id=1754825656 instance=ExtResource("2_unqcp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4297559)
+collision_layer = 2
+
 [node name="Theater" parent="." unique_id=1134838714 instance=ExtResource("1_w5r3l")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1777647784]
 transform = Transform3D(0.9116426, 0.26636687, -0.31297994, 0.39166084, -0.3323109, 0.8580043, 0.124537304, -0.9047752, -0.40727413, -2.6321688, 5.281092, 6.1121664)
-
-[node name="CharacterBody3D" parent="." unique_id=1754825656 groups=["player"] instance=ExtResource("2_unqcp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0078143, -1.88)
-collision_layer = 2
 
 [node name="ReturnPortal" parent="." unique_id=1730813803 node_paths=PackedStringArray("reconstruction_manager") instance=ExtResource("3_eflwu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
@@ -27,15 +27,16 @@ target_scene = ExtResource("4_w5r3l")
 reconstruction_manager = NodePath("../ReconstructionManager")
 
 [node name="ItemTargetZone" type="Area3D" parent="." unique_id=1154606906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4665786, -2.3841858e-07, -1.5100365)
 script = ExtResource("5_u6c43")
 required_item_id = "knife"
 velocity_threshold = 0.3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ItemTargetZone" unique_id=83834590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3398662, 0.82744217, -3.7595472)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8683485, 0.8230097, -2.2289672)
 shape = SubResource("BoxShape3D_dfipr")
 
 [node name="ReconstructionManager" type="Node" parent="." unique_id=790434476 node_paths=PackedStringArray("conditions")]
 script = ExtResource("6_o64rb")
-event_id = "event_2"
+event_id = "event_3"
 conditions = [NodePath("../ItemTargetZone")]

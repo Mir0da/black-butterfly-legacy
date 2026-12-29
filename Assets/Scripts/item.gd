@@ -4,3 +4,7 @@ extends RigidBody3D
 
 #Hier ist dann ne eindeutige Kennung
 @export var item_id := ""
+
+
+func _ready() -> void:
+	add_to_group("reconstruction_items")

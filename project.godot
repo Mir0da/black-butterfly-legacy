@@ -25,6 +25,10 @@ CelShader="*res://Assets/Scripts/cel_applier.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+player=""
+
 [input]
 
 left={

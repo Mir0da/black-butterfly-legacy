@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bgbj8ijtr2t8j" path="res://Scenes/story_card.gd" id="1_2kffw"]
 [ext_resource type="StyleBox" uid="uid://cv7e4c8mq233" path="res://Assets/designs/NewCard.tres" id="1_bfsd4"]
-[ext_resource type="Texture2D" uid="uid://cycsvc0c5swrf" path="res://Assets/Bilder/373253106_11473295.png" id="2_a4i5q"]
-[ext_resource type="Texture2D" uid="uid://vvtistqw25o0" path="res://Assets/Bilder/knife.png" id="3_istwa"]
-[ext_resource type="Texture2D" path="res://Assets/373253106_11473295.png" id="3_xnygv"]
 [ext_resource type="Shader" uid="uid://chl2caiq0orml" path="res://Scenes/StoryCard.gdshader" id="4_xnygv"]
 
 [sub_resource type="SystemFont" id="SystemFont_xnygv"]
@@ -48,10 +45,8 @@ event_id = "event_3"
 event_number = 3
 event_title = "Unbekannt"
 event_description = "Rekonstruktion offen"
-event_image = ExtResource("2_a4i5q")
 reconstructed_title = "Rekonstruiert!"
 reconstructed_description = "Das Messer wurde abgelegt."
-reconstructed_image = ExtResource("3_istwa")
 reconstruction_scene = "Theather.tscn"
 max_rotation_x = 25.0
 max_rotation_y = 25.0
@@ -89,24 +84,29 @@ horizontal_alignment = 1
 [node name="EventImage" type="TextureRect" parent="CardViewport/CardContent/MarginContainer/VBoxContainer" unique_id=851105397]
 layout_mode = 2
 size_flags_vertical = 3
-texture = ExtResource("3_xnygv")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="EventTitle" type="Label" parent="CardViewport/CardContent/MarginContainer/VBoxContainer" unique_id=1820407907]
 layout_mode = 2
+size_flags_vertical = 1
 theme_override_fonts/font = SubResource("FontVariation_2kffw")
 theme_override_font_sizes/font_size = 46
 text = "Unbekannt
 "
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="EventDescription" type="Label" parent="CardViewport/CardContent/MarginContainer/VBoxContainer" unique_id=708297135]
 layout_mode = 2
+size_flags_vertical = 1
 theme_override_fonts/font = SubResource("FontVariation_xnygv")
 theme_override_font_sizes/font_size = 28
 text = "Rekonstruktion offen"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="CardDisplay" type="TextureRect" parent="." unique_id=1515719981]
 material = SubResource("ShaderMaterial_l6hpf")

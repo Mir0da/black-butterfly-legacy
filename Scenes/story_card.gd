@@ -23,6 +23,20 @@ extends Control
 @export var hover_scale: float = 1.08
 @export var animation_speed: float = 12.0
 
+@export_group("Card Appearance")
+
+@export var known_border_color: Color = Color("#778392")
+@export var known_background_color: Color = Color("#30353d")
+
+@export var unknown_border_color: Color = Color("#a181c9")
+@export var unknown_background_color: Color = Color("#30263e")
+
+@export var reconstructed_border_color: Color = Color("#76b49b")
+@export var reconstructed_background_color: Color = Color("#293b35")
+
+@export var border_width: int = 4
+
+@onready var card_content: PanelContainer = $CardViewport/CardContent
 @onready var card_viewport: SubViewport = $CardViewport
 @onready var card_display: TextureRect = $CardDisplay
 
@@ -58,6 +72,7 @@ func _ready() -> void:
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	update_card_content()
+	update_card_appearance()
 
 
 func _process(delta: float) -> void:
@@ -164,3 +179,27 @@ func _gui_input(event: InputEvent) -> void:
 					reconstruction_scene
 				)
 				accept_event()
+				
+func update_card_appearance() -> void:
+	var is_completed := GameState.is_event_completed(event_id)
+
+	var style := card_content.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+
+	if style == null:
+		return
+
+	if not requires_reconstruction:
+		style.border_color = known_border_color
+		style.bg_color = known_background_color
+
+	elif is_completed:
+		style.border_color = reconstructed_border_color
+		style.bg_color = reconstructed_background_color
+
+	else:
+		style.border_color = unknown_border_color
+		style.bg_color = unknown_background_color
+
+	style.set_border_width_all(border_width)
+
+	card_content.add_theme_stylebox_override("panel", style)
